@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Trova il tuo Match - Matchify</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; background: #f3e5f5; padding: 20px; }
+        .container { background: white; padding: 30px; border-radius: 20px; max-width: 600px; margin: 0 auto; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        select, button { padding: 10px; margin: 10px; border-radius: 5px; border: 1px solid #ccc; }
+        .btn-cerca { background: #8e24aa; color: white; border: none; cursor: pointer; font-weight: bold; }
+        .scheda { border: 1px solid #e1bee7; padding: 15px; margin-top: 10px; border-radius: 10px; display: inline-block; width: 150px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Cosa stai cercando?</h2>
+        
+        <label>Cerco un/una:</label>
+        <select id="prefGenere">
+            <option value="uomo">Uomo</option>
+            <option value="donna">Donna</option>
+        </select>
+        
+        <label>Con occhi:</label>
+        <select id="prefOcchi">
+            <option value="castani">castani</option>
+            <option value="neri">neri</option>
+            <option value="azzurri">azzurri</option>
+            <option value="verdi">verdi</option>
+        </select>
+        
+        <br>
+        <button class="btn-cerca" onclick="trovaMatch()">Trova Match</button>
+
+        <div id="risultati">
+            </div>
+    </div>
+
+    <script src="lista.js"></script>
+
+    <script>
+        function trovaMatch() {
+            const genereScelto = document.getElementById('prefGenere').value;
+            const occhioScelto = document.getElementById('prefOcchi').value;
+            const contenitore = document.getElementById('risultati');
+
+            const filtrati = concorrenti.filter(persona => {
+                return persona.genere === genereScelto && persona.occhi === occhioScelto;
+            });
+
+            contenitore.innerHTML = "<h3>Risultati:</h3>";
+            
+            if (filtrati.length === 0) {
+                contenitore.innerHTML += "<p>Nessun match trovato con queste preferenze.</p>";
+            } else {
+                filtrati.forEach(p => {
+                    contenitore.innerHTML += `
+                        <div class="scheda">
+                            <img src="${p.foto}" alt="foto">
+                            <h4>${p.nome}</h4>
+                            <p>${p.occhi}</p>
+                        </div>
+                    `;
+                });
+            }
+        }
+    </script>
+</body>
+</html>
